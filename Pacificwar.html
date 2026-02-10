@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Războiul din Pacific</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --brown-main: #4e342e;
+            --brown-dark: #3e2723;
+            --brown-light: #a1887f;
+            --blue-main: #1976d2;
+            --blue-dark: #0d47a1;
+            --blue-light: #bbdefb;
+            --text-main: #f5f5dc;
+            --text-blue: #e3f2fd;
+        }
+        body {
+            background: linear-gradient(135deg, var(--brown-main) 80%, #263238 100%);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-image: url('https://www.transparenttextures.com/patterns/old-map.png');
+            background-repeat: repeat;
+            background-size: 400px 400px;
+            transition: background 0.7s;
+        }
+        body.blue-theme {
+            background: linear-gradient(135deg, var(--blue-main) 80%, var(--blue-dark) 100%);
+            color: var(--text-blue);
+        }
+        header {
+            background: var(--brown-dark);
+            padding: 2.5rem 0 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--brown-light);
+            transition: background 0.7s, border-bottom 0.7s;
+        }
+        body.blue-theme header {
+            background: var(--blue-dark);
+            border-bottom: 4px solid var(--blue-light);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.7rem;
+            letter-spacing: 2px;
+            color: #ffe0b2;
+            text-shadow: 1px 2px 8px #26323855;
+        }
+        header p {
+            color: #bcaaa4;
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        body.blue-theme header h1 {
+            color: var(--blue-light);
+        }
+        main {
+            max-width: 1200px;
+            margin: 2.5rem auto 4rem auto;
+            background: rgba(109, 76, 65, 0.98);
+            border-radius: 18px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+            min-height: 320px;
+            transition: background 0.7s;
+            position: relative;
+            font-size: 1rem; 
+        }
+        @media (max-width: 1300px) {
+            main {
+                max-width: 98vw;
+                padding: 1rem;
+            }
+        }
+        h2 {
+            color: #ffe0b2;
+            margin-top: 0;
+            font-size: 1.7rem;
+            border-bottom: 2px solid var(--brown-light);
+            padding-bottom: 0.4rem;
+            transition: color 0.7s, border-bottom 0.7s;
+        }
+        body.blue-theme h2 {
+            color: var(--blue-light);
+            border-bottom: 2px solid var(--blue-light);
+        }
+        .toc {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .toc-btn {
+            background: var(--blue-main);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 1rem 1.2rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #26323822;
+            text-align: left;
+            transition: background 0.3s, color 0.3s;
+        }
+        .toc-btn:hover {
+            background: var(--blue-dark);
+        }
+        body.blue-theme .toc-btn {
+            background: var(--brown-main);
+            color: #ffe0b2;
+        }
+        body.blue-theme .toc-btn:hover {
+            background: var(--brown-dark);
+        }
+        .buttons {
+            margin: 1.5rem 0 2rem 0;
+            display: flex;
+            gap: 1rem;
+        }
+        button.utility, .back-btn, .toc-btn {
+            background: #ff9800; 
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.7rem 1.4rem;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #26323822;
+            transition: background 0.3s, color 0.3s;
+        }
+        button.utility:hover, .back-btn:hover, .toc-btn:hover {
+            background: #e65100; 
+        }
+        .fact-box {
+            margin: 1.2rem auto 0 auto;
+            background: none;
+            color: inherit;
+            border-left: none;
+            border-radius: 0;
+            padding: 1rem 1.2rem;
+            font-size: 1.08rem;
+            display: none;
+            transition: background 0.5s, color 0.5s;
+            text-align: center;
+            max-width: 500px;
+            white-space: normal;
+            overflow-wrap: break-word;
+            box-sizing: border-box;
+        }
+        body.blue-theme .fact-box {
+            background: none;
+            color: inherit;
+            border-left: none;
+        }
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .slide.active {
+            display: block;
+        }
+        .back-btn {
+            margin-bottom: 1.5rem;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 0;
+            background: var(--brown-dark);
+            color: #bcaaa4;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            left: 0;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: background 0.7s;
+        }
+        body.blue-theme footer {
+            background: var(--blue-dark);
+            color: var(--blue-light);
+        }
+        .slide p {
+            margin-bottom: 1.5rem;
+            margin-top: 0.5rem;
+            line-height: 1.7;
+            font-size: 1rem; 
+        }
+        @media (max-width: 600px) {
+            main {
+                padding: 1rem;
+            }
+            header h1 {
+                font-size: 1.3rem;
+            }
+            h2 {
+                font-size: 1.1rem;
+            }
+            .buttons {
+                flex-direction: column;
+                gap: 0.7rem;
+            }
+            .toc-btn {
+                font-size: 1rem;
+                padding: 0.7rem 1rem;
+            }
+        }
+        .hotspot {
+            position: absolute;
+            opacity: 1;
+            background: rgba(255,0,0,0.35);
+            border: 2px solid red;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.2s, border 0.2s;
+        }
+        #info-box b {
+            font-size: 1.25rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ffe0b2;
+        }
+        #info-box {
+            font-size: 1.12rem !important;
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <h1 style="font-size:2rem;">Războiul din Pacific</h1>
+        <p>1941 – 1945 &mdash; Un teatru de operațiuni major din cel de-al Doilea Război Mondial</p>
+    </header>
+    <main>
+        <section id="slide-titlu" class="slide active">
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    function toggleHeader() {
+                        const titluActive = document.getElementById('slide-titlu').classList.contains('active');
+                        document.getElementById('main-header').style.display = titluActive ? 'none' : '';
+                    }
+                    toggleHeader();
+                    document.querySelectorAll('.slide').forEach(slide => {
+                        const observer = new MutationObserver(toggleHeader);
+                        observer.observe(slide, { attributes: true, attributeFilter: ['class'] });
+                    });
+                });
+            </script>
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:400px;">
+                <h1 style="font-size:2.7rem; margin-bottom:1.5rem; color:#ffe0b2; text-shadow:1px 2px 8px #26323855;">Războiul din Pacific</h1>
+                <h2 style="font-size:1.5rem; color:#ffe0b2; font-weight:normal; margin-bottom:0;">Autori:</h2>
+                <h2 style="font-size:1.5rem; color:#ffe0b2; font-weight:normal; margin-bottom:0;">Elev: Paul Adrian Petruse</h2>
+                <h2 style="font-size:1.5rem; color:#ffe0b2; font-weight:normal; margin-bottom:0;">Profesori coordonatori:</h2>
+                <h2 style="font-size:1.5rem; color:#ffe0b2; font-weight:normal; margin-bottom:0;">Bodnar Anca Alexandra prof. Istorie</h2>
+                <h2 style="font-size:1.5rem; color:#ffe0b2; font-weight:normal; margin-bottom:0;">Mureșan Ioana Claudia prof. Informatică</h2>
+                <button class="utility" onclick="nextSlide('titlu')" style="margin-top:3rem;">START &rarr;</button>
+            </div>
+        </section>
+
+        <section id="slide-intro" class="slide">
+            <button class="back-btn" onclick="showSlide('cuprins')" style="display:none"></button>
+            <h2>Introducere</h2>
+            <p><b>De ce a început?</b></p>
+            <p>
+                Imperiul Japonez a intrat în secolul al XX-lea ca o putere locală izolată, după secole de conducere dinastică imperială și izolaționism. Noul stat japonez, confruntat cu o modernizare și industrializare rapidă, a întâmpinat o mare problemă: lipsa resurselor naturale. Fiind o insulă în nord-vestul Pacificului, Japonia ducea lipsă de materiile prime necesare pentru o industrie militară puternică, o armată și o marină capabile să concureze cu marile puteri ale vremii: Imperiul Britanic, Franța, Imperiul Rus (mai târziu URSS) și Statele Unite.
+            </p>
+            <p><b>Ce conflicte au precedat Războiul din Pacific?</b></p>
+            <p>
+                <b>Războiul ruso-japonez:</b> Expansiunea Japoniei a început cu ocuparea Coreei după războiul ruso-japonez (1904-1905). Această victorie împotriva unei mari puteri europene a șocat lumea. Tacticile folosite, în special în doctrina navală, au influențat profund gândirea militară japoneză chiar și în Al Doilea Război Mondial.
+            </p>
+            <p>
+                <b>Invadarea Manciuriei:</b> La 18 septembrie 1931, o explozie a distrus o porțiune de cale ferată lângă Mukden. Japonezii, care dețineau acea cale ferată și urmăreau expansiunea, i-au acuzat pe naționaliștii chinezi și au folosit incidentul ca pretext pentru a invada Manciuria.
+            </p>
+            <p>
+                <b>Războiul chino-japonez:</b> Până atunci, Japonia nu mai purtase un război de durată. Atât Coreea, cât și Manciuria fuseseră cucerite rapid. Situația s-a schimbat în 1937, după Incidentul de la Podul Marco Polo, când Japonia a invadat China. „Frontul Unit Chinez” a reușit să încetinească înaintarea invadatorilor, mai ales cu ajutorul Aliaților prin „Drumul Birmaniei.”
+            </p>
+            <p>
+                <b>Ocuparea Indochinei Franceze și alianța cu Siam:</b> În septembrie 1940, Japonia a atacat garnizoana colonială franceză din Indochina. Ocuparea a fost rapidă, deoarece Franța fusese deja învinsă de Germania nazistă. A urmat o alianță forțată cu Siam (actuala Thailanda).
+            </p>
+            <button class="utility" onclick="nextSlide('intro')" style="margin-top:1rem;">Atacul de la Pearl Harbor &rarr;</button>
+        </section>
+        <section id="slide-cuprins" class="slide">
+            <h2>Cuprins</h2>
+            <div class="toc">
+                <button class="toc-btn" onclick="showSlide('intro')">Introducere</button>
+                <button class="toc-btn" onclick="showSlide('pearlharbor')">Atacul de la Pearl Harbor</button>
+                <button class="toc-btn" onclick="showSlide('midway')">Bătălia de la Midway</button>
+                <button class="toc-btn" onclick="showSlide('guadalcanal')">Campania din Guadalcanal</button>
+                <button class="toc-btn" onclick="showSlide('leytegulf')">Bătălia din Golful Leyte</button>
+                <button class="toc-btn" onclick="showSlide('hiroshima')">Bombardamentele atomice</button>
+                <button class="toc-btn" onclick="showSlide('map')">Harta</button>
+            </div>
+            <button class="utility" onclick="nextSlide('cuprins')" style="margin-top:1rem;">Introducere &rarr;</button>
+        </section>
+        <section id="slide-pearlharbor" class="slide">
+            <button class="back-btn" onclick="showSlide('cuprins')">&larr; Înapoi la cuprins</button>
+            <h2>Atacul de la Pearl Harbor</h2>
+            <p>Războiul din Pacific, care a determinat intrarea oficială a Japoniei în cel de-al Doilea Război Mondial, a început pe data de 7 decembrie 1941 după ce flota japoneză, condusă de către Admiralul Chūichi Nagumo, a atacat cu 353 de avioane și 67 de ambarcațiuni militare baza navală de la Pearl Harbour. Avioanele au fost lansate de pe 6 portavioane. Flota a inclus 4 crucișătoare, 35 de submarine, 2 cuirasate și 11 distrugătoare. Americanii, neștiind ce urmează, au fost luați prin surprindere de acest atac, pierderile fiind uriașe: 2500 de marinari morți, 100 de civil, 8 cuirasate distruse sau avariate, 3 crucișătoare și alte 4 ambarcațiuni. În ciuda acestor pierderi ale părții americane, japonezii nu au reușit să își atingă obiectivul principal, care consta în distrugerea portavioanelor americane care ar fi trebuit să fie staționate în port la momentul atacului, însă acestea se aflau in misiuni de recunoaștere și antrenament. 
+  Acest atac a determinat Statele Unite să își încheie neutralitatea, președintele Franklin D. Roosevelt declarând război Japoniei o zi mai târziu cu acordul Congresului American, pe 8 decembrie, în cadrul faimosului speech "Day of Infamy". Astfel, SUA se alătura puterilor vechiului continent în lupta împotriva Imperiului Japonez</p>
+            <button class="utility" onclick="showSlide('pearlharbor-imagini')">Imagini</button>
+            <button class="utility" onclick="nextSlide('pearlharbor')" style="margin-top:1rem;">Bătălia de la Midway &rarr;</button>
+        </section>
+
+        <section id="slide-pearlharbor-imagini" class="slide">
+            <button class="back-btn" onclick="showSlide('pearlharbor')">&larr; Înapoi la Pearl Harbor</button>
+            <h2>Pearl Harbor - Imagini</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: flex-start;">
+                <img src="PearlHarbor2.jpeg" alt="Pearl Harbor Imagine 1" style="width: 480px; height: 300px; object-fit: cover; border-radius:12px; box-shadow:0 2px 16px #0006;">
+                <img src="PearlHarbor3.jpg" alt="Pearl Harbor Imagine 2" style="width: 480px; height: 300px; object-fit: cover; border-radius:12px; box-shadow:0 2px 16px #0006;">
+            </div>
+        </section>
+
+        <section id="slide-midway" class="slide">
+            <button class="back-btn" onclick="showSlide('cuprins')">&larr; Înapoi la cuprins</button>
+            <h2>Bătălia de la Midway</h2>
+            <p>Bătălia de la Midway a fost o bătălie majoră din cel de-al Doilea Război Mondial ce a avut loc pe 3-7 iunie 1942. Aceasta a fost purtată între Statele Unite ale Americii, avându-l ca și comandant-șef pe Admiral Chester W. Nimitz, și Japonia, cu Admiralul Isoroku Yamamoto, în apropierea Atolului Midway în Oceanul Pacific și a constituit cea mai importantă bătălie a întregului război, întorcând parcursul acestuia în favoarea taberei aliate. În această bătălie Japonia a pierdut 4 portavioane, un curcișător și 248 de avioane, pe când tabăra americană a pierdut un portavion (USS Yorktown), un distrugător și 145 de avioane. 
+  Scopul Japoniei în această bătălie a fost de a captura Atolul Midway astfel încât Statele Unite ale Americii să fie presate în a semna o pace favorabilă, dar și pentru a oferi marinei nipone abilitatea de a efectua operațiuni navale în zona Pearl Harbour. Un aspect important care a determinat victoria americană a fost faptul că serviciul de spionaj american de la "Station Hypo" (Stația Hypo) a reușit să descifreze codurile japoneze, astfel având abilitatea de a anticipa mișcările inamicului.</p>
+            <button class="utility" onclick="showSlide('midway-imagini')">Imagini</button>
+            <button class="utility" onclick="nextSlide('midway')" style="margin-top:1rem;">Campania din Guadalanal &rarr;</button>
+        </section>
+        <section id="slide-midway-imagini" class="slide">
+            <button class="back-btn" onclick="showSlide('midway')">&larr; Înapoi la Midway</button>
+            <h2>Midway - Imagini</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: flex-start;">
+                <img src="Midway2.jpg" alt="Midway Imagine 1" style="width: 480px; height: 300px; object-fit: cover; border-radius:12px; box-shadow:0 2px 16px #0006;">
+                <img src="Midway3.jpg" alt="Midway Imagine 2" style="width: 480px; height: 300px; object-fit: cover; border-radius:12px; box-shadow:0 2px 16px #0006;">
+            </div>
+        </section>
+
+        <section id="slide-guadalcanal" class="slide">
+            <button class="back-btn" onclick="showSlide('cuprins')">&larr; Înapoi la cuprins</button>
+            <h2>Campania din Guadalcanal</h2>
+            <p>Bătălia de la Guadalcanal (august 7, 1942, și februarie 9, 1943) a fost una dintre cele mai importante bătălii din teatrul Pacificului de Sud, marcând prima ofensivă majoră a trupelor aliate în Asia. Aceasta a constituit o luptă între forțele navale britanice, australiene, americane și cele japoneze. Ambele tabere au suferit pierderi grele (aliații au pierdut în jur de 2 portavioane, 8 crucișătoare și 17 distrugătoare, iar japonezii 1 portavion, 2 cuirasate, 11 distrugătoare, 6 submarine și 4 crucișătoare). Tabăra aliată a fost sub comandamentul american, mai exact al Admiralilor Chester W. Nimitz, William F. Halsey și Robert L. Ghormley, pe când japonezii au fost conduși de către Admiralul Isoroku Yamamoto și generalul Hitoshi Imamura.
+Astfel, Guadalcanal a marcat începutul acțiunilor ofensive ale țărilor aliate și a dus la pierderi masive pentru forțele navale japoneze, pierderi pe care Japonia nu avea să le mai înlocuiască până la finalul războiului.</p>
+            <button class="utility" onclick="showSlide('guadalcanal-imagini')">Imagini</button>
+            <button class="utility" onclick="nextSlide('guadalcanal')" style="margin-top:1rem;">Bătălia din Golful Leyte &rarr;</button>
+        </section>
+        <section id="slide-guadalcanal-imagini" class="slide">
+            <button class="back-btn" onclick="showSlide('guadalcanal')">&larr; Înapoi la Guadalcanal</button>
+            <h2>Guadalcanal - Imagini</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: flex-start;">
+                <img src="Guadalcanal2.jpg" alt="Guadalcanal Imagine 1" style="width: 480px; height: 300px; object-fit: cover; border-radius:12px; box-shadow:0 2px 16px #0006;">
+                <img src="Guadalcanal3.jpg" alt="Guadalcanal Imagine 2" style="width: 480px; height: 300px; object-fit: cover; border-radius:12px; box-shadow:0 2px 16px #0006;">
+            </div>
+        </section>
+
+        <section id="slide-leytegulf" class="slide">
+            <button class="back-btn" onclick="showSlide('cuprins')">&larr; Înapoi la cuprins</button>
+            <h2>Bătălia din Golful Leyte</h2>
+            <p>Bătălia din Golful Leyte (octombrie 24 - 26 1944) este cea mai mare bătălie navală din istorie, fiind implicate 282 de nave și în jur de 180.000 de marinari și piloți. Japonia a intrat în această confruntare cu aproape întreaga flotă rămasă, având ca și scop distrugerea US Third Fleet și US Seventh Fleet, urmând ca mai apoi să izoleze trupele americane staționate in Filipine și să recucerească insulele. Flota Japoneză, sub comanda Admiralului Nishimura, consta în 70 de nave, dintre care 4 portavioane, 9 cuirasate, 20 de crucișătoare și 37 de distrugătoare, iar flota americană, sub comanda generalului Douglas MacArthur, consta în 25 de portavioane, 12 cuirasate, 24 de crucișătoare, 116 distrugătoare și alte nave auxiliare. Tot în timpul acestei bătălii (pe data de 25 octombrie) au apărut pentru prima oară atacurile de tip "kamikaze" (“divine wind” sau "vântul divin"). În concluzie, Bătălia de la Golful Leyte a decis soarta Japoniei, iar în mai puțin de un an soarele avea să apună asupra Imperiului de la Răsărit.</p>
+            <button class="utility" onclick="showSlide('leytegulf-imagini')">Imagini</button>
+            <button class="utility" onclick="nextSlide('leytegulf')" style="margin-top:1rem;">Bombardamentele atomice &rarr;</button>
+        </section>
+        <section id="slide-leytegulf-imagini" class="slide">
+            <button class="back-btn" onclick="showSlide('leytegulf')">&larr; Înapoi la Leyte Gulf</button>
+            <h2>Leyte Gulf - Imagini</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: flex-start;">
+                <img src="Leyte2.jpg" alt="Leyte Gulf Imagine 1" style="width: 480px; height: 300px; object-fit: cover; border-radius:12px; box-shadow:0 2px 16px #0006;">
+                <img src="Leyte3.jpg" alt="Leyte Gulf Imagine 2" style="width: 480px; height: 300px; object-fit: cover; border-radius:12px; box-shadow:0 2px 16px #0006;">
+            </div>
+        </section>
+
+        <section id="slide-hiroshima" class="slide">
+            <button class="back-btn" onclick="showSlide('cuprins')">&larr; Înapoi la cuprins</button>
+            <h2>Bombardamentele atomice</h2>
+            <p>Utilizarea celor două arme atomice ("Little Boy" și "Fat Man") a avut un scop predominant politic, acestea arătând lumii capabilitățile distructive pe care Statele Unite ale Americii le posedau. De asemenea, prin utilizarea acestora, președintele american, Harry S. Truman, spera la o capitulare imediată a Japoniei, nefiind nevoit să inițializeze Operațiunea Downfall (invadarea cu trupe de teren aliate ale insulelor Kyūshū and Honshū). Aceste două bombardamente au distrus orașele Hiroshima și Nagasaki, majoritatea victimelor înregistrate fiind civili. În ciuda acestor atacuri și faptul că Japonia pierdea pe toate fronturile, guvernul japonez încă avea încredere că războiul mai ar putea fi câștigat, sau cel puțin Japonia ar putea obține un tratat de pace avantajos. Această viziune a fost nimicită însă odată ce URSSul a invadat Manciuria pe 9 august 1945, în aceeași zi în care "Fat Man" a fost folosit asupra orașului Nagasaki. Fără o marină, cu posibilitatea ca Tokyo să fie următoarea țintă nucleară, pierderi în China și intrarea a peste un milion de trupe sovietice în Manciuria, Japonia capitulează necondiționat pe data de 2 septembrie 1945, marcând astfel sfârșitul celui de-al Doilea Război Mondial și al Războiului din Pacific.</p>
+            <button class="utility" onclick="showSlide('hiroshima-imagini')">Imagini</button>
+            <button class="utility" onclick="showSlide('map')" style="margin-top:1rem;">Harta &rarr;</button>
+        </section>
+        <section id="slide-hiroshima-imagini" class="slide">
+            <button class="back-btn" onclick="showSlide('hiroshima')">&larr; Înapoi la Bombardamentele atomice</button>
+            <h2>Bombardamentele atomice - Imagini</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: flex-start;">
+                <img src="bomba1.jpg" alt="Bombardamente Imagine 1" style="width: 480px; height: 300px; object-fit: cover; border-radius:12px; box-shadow:0 2px 16px #0006;">
+                <img src="bomba2.jpg" alt="Bombardamente Imagine 2" style="width: 480px; height: 300px; object-fit: cover; border-radius:12px; box-shadow:0 2px 16px #0006;">
+            </div>
+        </section>
+
+        <section id="slide-map" class="slide">
+            <button class="back-btn" onclick="showSlide('cuprins')">&larr; Înapoi la cuprins</button>
+            <h2>Harta războiului din Pacific</h2>
+            <div id="map-container" style="position:relative; max-width:900px; margin:auto;">
+                <img src="Map2.png" alt="Pacific War Map" style="width:100%; display:block;">
+                
+                <div class="hotspot" 
+                     style="left:74%; top:24%; width:3%; height:3%;"
+                     onmouseover="showInfo(event, 'Midway Island', 'Locul bătăliei cruciale de la Midway din iunie 1942, unde Marina SUA a învins decisiv flota japoneză.')"
+                     onmouseout="hideInfo()"></div>
+                
+                <div class="hotspot" 
+                     style="left:49%; top:80%; width:2%; height:2%;"
+                     onmouseover="showInfo(event, 'Guadalcanal', 'Locația unei campanii majore (1942–1943) care a marcat prima ofensivă majoră a Aliaților împotriva Japoniei.')"
+                     onmouseout="hideInfo()"></div>
+                
+                <div class="hotspot" 
+                     style="left:94.5%; top:35%; width:2%; height:2%;"
+                     onmouseover="showInfo(event, 'Pearl Harbor', 'Pearl Harbor, Hawaii: Locul atacului japonez surpriză din 7 decembrie 1941, care a dus la intrarea Statelor Unite în al Doilea Război Mondial.')"
+                     onmouseout="hideInfo()"></div>
+                
+                <div class="hotspot" 
+                     style="left:14.5%; top:52.5%; width:2%; height:2%;"
+                     onmouseover="showInfo(event, 'Leyte', 'Leyte: Locul Bătăliei de la Leyte Gulf (octombrie 1944), cea mai mare bătălie navală din al Doilea Război Mondial și o victorie decisivă a Aliaților.')"
+                     onmouseout="hideInfo()"></div>
+                
+                <div class="hotspot" 
+                     style="left:22%; top:14%; width:2%; height:2%;"
+                     onmouseover="showInfo(event, 'Hiroshima', 'Hiroshima: Primul oraș din istorie distrus de o bombă atomică, pe 6 august 1945.')"
+                     onmouseout="hideInfo()"></div>
+                
+                     <div class="hotspot" 
+                     style="left:20%; top:17%; width:2%; height:2%;"
+                     onmouseover="showInfo(event, 'Nagasaki', 'Nagasaki: Al doilea oraș distrus de o bombă atomică, pe 9 august 1945.')"
+                     onmouseout="hideInfo()"></div>
+                
+                <div class="hotspot" 
+                     style="left:17%; top:27%; width:2%; height:2%;"
+                     onmouseover="showInfo(event, 'Okinawa', 'Okinawa: Locul celui mai mare atac amfibiu de la Războiul din Pacific (aprilie-iunie 1945), crucial pentru invazia planificată a Japoniei.')"
+                     onmouseout="hideInfo()"></div>
+                
+                <div class="hotspot" 
+                     style="left:56%; top:50%; width:3%; height:3%;"
+                     onmouseover="showInfo(event, 'Marshall Islands', 'Marshall Islands: Locul unor atacuri amfibii majore din primăvara 1944, esențial pentru campania de „island hopping”.')"
+                     onmouseout="hideInfo()"></div>
+                
+                <div id="info-box" style="
+                    display:none;
+                    position:absolute;
+                    min-width:220px;
+                    max-width:300px;
+                    background:rgba(44,62,80,0.97);
+                    color:#fff;
+                    border-radius:10px;
+                    padding:1rem 1.2rem;
+                    box-shadow:0 4px 16px #0008;
+                    z-index:10;
+                    pointer-events:none;
+                    font-size:1rem;
+                "></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        &copy; 2026 - Istoria Războiului din Pacific
+    </footer>
+    <script>
+        function showSlide(slide) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('slide-' + slide).classList.add('active');
+            if(slide !== 'cuprins') {
+                document.getElementById('fact').style.display = 'none';
+            }
+        }
+        const slideOrder = [
+            'titlu',
+            'cuprins',
+            'intro',
+            'pearlharbor',
+            'midway',
+            'guadalcanal',
+            'leytegulf',
+            'hiroshima',
+            'map'
+        ];
+
+        function nextSlide(current) {
+            const idx = slideOrder.indexOf(current);
+            if (idx !== -1 && idx < slideOrder.length - 1) {
+                showSlide(slideOrder[idx + 1]);
+            }
+        }
+        function showInfo(e, title, text) {
+            const images = {
+                "Midway Island": "Midway.jpg",
+                "Guadalcanal": "Guadacanal.jpg",
+                "Pearl Harbor": "PearlHarbor.jpg",
+                "Leyte": "Leyte.jpg",
+                "Hiroshima": "Hiroshima.jpg",
+                "Nagasaki": "Nagasaki.jpg",
+                "Okinawa": "Okinawa.jpg",
+                "Marshall Islands": "MarshallIslands.jpg"
+            };
+            const box = document.getElementById('info-box');
+            const img = images[title] ? `<img src="${images[title]}" alt="${title}" style="max-width:260px; max-height:150px; width:100%; display:block; margin:0.5rem auto 0.7rem auto; border-radius:8px; box-shadow:0 2px 8px #0005;">` : "";
+            box.innerHTML = `${img}<b>${title}</b><br>${text}`;
+            box.style.display = 'block';
+            const container = document.getElementById('map-container');
+            const rect = container.getBoundingClientRect();
+            let x = e.clientX - rect.left + 10;
+            let y = e.clientY - rect.top + 10;
+            if (title === "Guadalcanal") {
+                y -= 160;
+                if (y < 0) y = 0;
+            }
+            if (x + 300 > rect.width) x = rect.width - 310;
+            if (y + 200 > rect.height) y = rect.height - 210;
+            box.style.left = x + 'px';
+            box.style.top = y + 'px';
+        }
+        function hideInfo() {
+            document.getElementById('info-box').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
